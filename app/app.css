@@ -1,15 +1,20 @@
-@import "tailwindcss";
+// Imports routing helpers for file-based routing.
+import {
+  type RouteConfig,
+  index,
+  route,
+} from "@react-router/dev/routes";
 
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-}
+// Defines all app routes.
+export default [
 
-html,
-body {
-  @apply bg-white dark:bg-gray-950;
+  // Home page route.
+  index("routes/_index.jsx"),
 
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
-  }
-}
+  // About page route.
+  route("about", "routes/about.jsx"),
+
+  // Dynamic post route.
+  route("post/:postId", "routes/post.$postId.jsx"),
+
+] satisfies RouteConfig;
