@@ -1,20 +1,66 @@
-// Imports routing helpers for file-based routing.
-import {
-  type RouteConfig,
-  index,
-  route,
-} from "@react-router/dev/routes";
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #328932;
+  color: #222;
+}
 
-// Defines all app routes.
-export default [
+.navbar {
+  background: #222;
+  color: white;
+  padding: 16px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-  // Home page route.
-  index("routes/_index.jsx"),
+.navbar a {
+  color: white;
+  margin-left: 18px;
+  text-decoration: none;
+  font-weight: bold;
+}
 
-  // About page route.
-  route("about", "routes/about.jsx"),
+.navbar a:hover {
+  text-decoration: underline;
+}
 
-  // Dynamic post route.
-  route("post/:postId", "routes/post.$postId.jsx"),
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 30px;
+}
 
-] satisfies RouteConfig;
+.post-list {
+  display: grid;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.post-card,
+.page-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #222;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.post-card:hover {
+  transform: scale(1.01);
+}
+
+.button {
+  background: #222;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.button:hover {
+  background: #444;
+}
